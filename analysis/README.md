@@ -20,6 +20,9 @@ Working notes from a deep-dive into this codebase, conducted July 2026. Three go
 | [08-due-diligence-brief.md](08-due-diligence-brief.md) | Standalone vendor due-diligence checklist for evaluating AI code review tools |
 | [09-eval-harness.md](09-eval-harness.md) | Deep dive: how quality is measured (golden sets, ledger, benchmark pipeline) |
 | [10-agent-review-internals.md](10-agent-review-internals.md) | Deep dive: `agent-review.stage.ts`, agent-harness policies, verifier, coverage machinery |
+| [11-analysis-paper.md](11-analysis-paper.md) | **Paper**: consolidated findings, lessons learned, and future directions for AI review agents |
+| [12-wholesale-vs-learning-agent.md](12-wholesale-vs-learning-agent.md) | **Paper**: one-size-fits-all wholesale agent vs. a small, legible, team-learning agent |
+| [13-review-and-explain.md](13-review-and-explain.md) | **Paper**: the two-purpose theory — reviews for authors + PR guides for the reviewing team |
 
 ## Headline findings
 
