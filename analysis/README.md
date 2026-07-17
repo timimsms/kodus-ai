@@ -17,7 +17,7 @@ A complete deep-dive of this codebase conducted July 2026, produced across one w
 | Deciding build/partner/buy | **[00-executive-onepager.md](00-executive-onepager.md)** → [06](06-minimal-bot-blueprint.md) → [08](08-due-diligence-brief.md) |
 | An engineer studying the system | [01](01-review-pipeline.md) → [02](02-ai-engine.md) → [03](03-context-and-sandbox.md) → [10](10-agent-review-internals.md) |
 | Interested in the strategy/trends story | [05](05-design-decisions.md) → [07](07-greenfield-2026.md) → [11](11-analysis-paper.md) |
-| Ready to prototype | [13](13-review-and-explain.md) → **[14-pr-guide-prototype-spec.md](14-pr-guide-prototype-spec.md)** |
+| Ready to prototype | [13](13-review-and-explain.md) → [14](14-pr-guide-prototype-spec.md) → **[15-from-scratch-spec.md](15-from-scratch-spec.md)** |
 
 ## Document map
 
@@ -47,8 +47,9 @@ A complete deep-dive of this codebase conducted July 2026, produced across one w
 - **[12-wholesale-vs-learning-agent.md](12-wholesale-vs-learning-agent.md)** — one-size-fits-all vs. a small team-learning agent under the "useful in days, like a new hire" constraint. Verdict: wholesale generalist core + a legible, in-repo, PR-reviewable memory layer; automate suppression learning first.
 - **[13-review-and-explain.md](13-review-and-explain.md)** — the two-purpose theory: findings for authors, guides for reviewers — both renderings of one investigation that current systems mostly discard. Includes the **watchers** addendum: cheap prompt-injectable DO/DON'T mini-reviewers for high-value, recent, or socially-awkward team rules.
 
-### Spec (make it real)
-- **[14-pr-guide-prototype-spec.md](14-pr-guide-prototype-spec.md)** — implementable spec for the PR guide + watchers: the InvestigationTrace contract, guide template and rendering rules, watcher YAML format and tiered execution, eval plan, and a ~one-engineer-month build plan.
+### Specs (make it real)
+- **[14-pr-guide-prototype-spec.md](14-pr-guide-prototype-spec.md)** — extension spec for the PR guide + watchers on top of an existing agentic finder: the InvestigationTrace contract, guide template and rendering rules, watcher YAML format and tiered execution, eval plan, and a ~one-engineer-month build plan.
+- **[15-from-scratch-spec.md](15-from-scratch-spec.md)** — fully self-contained build spec for the complete two-purpose reviewer from zero: finder agent (tools, prompt skeleton, budgets, schemas), deterministic post-processing, guide, watchers, delivery/lifecycle, failure semantics, eval harness, cost budget, and a ~9-week build plan for 1–2 engineers. Design principles stated inline; no other doc required.
 
 ---
 
