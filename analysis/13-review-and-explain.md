@@ -56,6 +56,23 @@ Rendered from the investigation trace, not from the diff alone:
 2. **Guides can be noise too.** A 40-line preface on a 6-line PR is the summary-spam failure mode. Guides need the same caps-and-suppression doctrine as findings: length proportional to diff complexity, skippable, one comment, collapsed on re-review.
 3. **Measurement is genuinely harder.** Findings have precision/recall against golden sets; guides need outcome metrics — time-to-first-review, time-to-approve, reviewer-reported usefulness, whether reviewers' comments concentrate where the guide pointed. Proxies exist (guide-accuracy spot-checks against goldens: did the guide's risk ranking contain the seeded bug?), but this eval suite doesn't exist yet anywhere, which is itself evidence the artifact is under-developed.
 
-## 7. Verdict
+## 7. Addendum: mini-reviewers ("watchers")
+
+A third artifact belongs alongside findings and guides: **watchers** — tiny, named, single-concern checks that codify a team's highest-value DO's and DON'Ts as prompts, run against every PR on a cheap, fast model. Example: a team migrating test frameworks ships the pair *DON'T: "don't add new RSpec specs"* / *DO: "write new tests in Minitest; see test/support/README"*.
+
+Kodus validates the concept — its Kody Rules system is exactly this, matured into tiers: T0 compiled regex detectors (free, deterministic), T1/T2 semantic rules as sharded single-shot calls per changed file on a small model, memory rules inlined into the main prompt. The tiering is the right design and worth copying directly: **pattern-matchable watchers run as regex for free; judgment-requiring watchers get one cheap LLM call per touched file.**
+
+Why watchers deserve to exist separately from the main finder:
+
+1. **Recency beats priors.** A frontier model's training says RSpec is idiomatic Ruby; the team's *current* decision says otherwise. Mid-migration rules are precisely where a generalist reviewer is confidently wrong, and where an explicit injected rule wins.
+2. **Low ambiguity tolerates cheap models.** "Does this diff add an RSpec file?" needs no reasoning depth — Kodus runs the equivalent passes on its mini-model tier at ~90s budgets.
+3. **They absorb the socially expensive nits.** Rules human reviewers are tired of policing (or find awkward to keep flagging at colleagues) are ideal bot work — consistent, impersonal, tireless.
+4. **They have lifecycles.** A migration watcher retires when the migration completes. Watchers should carry an owner and an expiry/review date, unlike permanent conventions.
+
+Design sketch (full spec in doc 14): each watcher = `name + DON'T/DO pair + path scope + severity + optional regex detector + owner + expires`. Stored in-repo as plain text — this is the most concrete instance of doc 12's legible, team-owned memory layer, and the natural on-ramp for it: teams start by writing two or three watchers, and the memory habit grows from there. One caution from Kodus's evals: watcher prompts must say **"flag every occurrence"** — the default LLM behavior of flagging only the first instance per file cost them 37% vs. 82% occurrence recall until a one-line prompt fix.
+
+Watchers also feed the guide (purpose 2): "this PR touches an area under active migration (RSpec→Minitest); two new specs flagged" is exactly the kind of preface that saves a human reviewer from re-litigating a settled decision in the comments.
+
+## 8. Verdict
 
 The theory holds, and the mechanism is stronger than the intuition behind it: **reviewing and explaining are not two features that pair well — they are two renderings of one investigation**, and current systems throw away the majority of the investigation's value by rendering only the defects. The near-term implication for any build/buy decision is a new line on the due-diligence list (doc 08): *does the product expose its investigation as reviewer guidance, or only as findings?* The long-term implication is bigger: as authorship shifts to agents, the guide — the artifact that lets a human efficiently supervise machine-made changes — is likely to become the primary product, with defect-finding as the supporting act. The bots that win will be the ones that make the humans around the PR faster, not just the code cleaner.
